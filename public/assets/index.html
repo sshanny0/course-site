@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPro LCMS - Premium Learning Management System</title>
+  <link rel="stylesheet" href="../../dist/output.css" />
+  <link rel="stylesheet" href="./fonts/fontawesome/css/all.min.css" />
+</head>
+
+<body class="bg-gray-50 antialiased">
+  <!-- Toast Notifications -->
+  <div id="toast" class="toast">
+    <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
+      <div class="flex items-center p-6">
+        <div id="toast-icon" class="flex-shrink-0 mr-4">
+          <i class="fas fa-check-circle text-success text-2xl"></i>
+        </div>
+        <div class="flex-1">
+          <p id="toast-message" class="text-base font-semibold text-gray-900">
+            Success message
+          </p>
+        </div>
+        <button onclick="hideToast()" class="flex-shrink-0 ml-4 text-gray-400 hover:text-gray-600 transition-colors">
+          <i class="fas fa-times text-lg"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal items-center justify-center p-4">
+    <div class="modal-content bg-white rounded-3xl shadow-2xl w-full max-w-md">
+      <div class="p-8">
+        <div class="text-center mb-8">
+          <div
+            class="w-24 h-24 gradient-primary rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-2xl animate-glow">
+            <i class="fas fa-graduation-cap text-white text-4xl"></i>
+          </div>
+          <h2 class="text-4xl font-black text-gray-900 mb-3">Welcome Back</h2>
+          <p class="text-gray-600 text-lg">Continue your learning journey</p>
+        </div>
+
+        <form id="loginForm" class="space-y-6">
+          <div class="space-y-3">
+            <label class="block text-sm font-bold text-gray-700 uppercase tracking-wide">Email Address</label>
+            <input type="email" id="loginEmail" required
+              class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gray-50 focus:bg-white text-lg"
+              placeholder="Enter your email" />
+          </div>
+          <div class="space-y-3">
+            <label class="block text-sm font-bold text-gray-700 uppercase tracking-wide">Password</label>
+            <input type="password" id="loginPassword" required
+              class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gray-50 focus:bg-white text-lg"
+              placeholder="Enter your password" />
+          </div>
+          <button type="submit"
+            class="w-full gradient-primary text-white py-4 rounded-2xl font-bold text-lg hover:shadow-2xl transition-all duration-300 flex items-center justify-center transform hover:scale-105">
+            <span id="loginButtonText">Sign In</span>
+            <div id="loginSpinner" class="loading-spinner ml-3" style="display: none"></div>
+          </button>
+        </form>
+
+        <div class="mt-8 text-center">
+          <p class="text-gray-600 text-lg">
+            Don't have an account?
+            <button onclick="showRegisterModal()" class="text-primary font-bold hover:underline">
+              Create Account
+            </button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="modal items-center justify-center p-4">
+    <div class="modal-content bg-white rounded-3xl shadow-2xl w-full max-w-md">
+      <div class="p-8">
+        <div class="text-center mb-8">
+          <div
+            class="w-24 h-24 gradient-secondary rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-2xl animate-glow">
+            <i class="fas fa-user-plus text-white text-4xl"></i>
+          </div>
+          <h2 class="text-4xl font-black text-gray-900 mb-3">
+            Join LCMS-PLATFORM
+          </h2>
+          <p class="text-gray-600 text-lg">
+            Start your premium learning website
+          </p>
+        </div>
+
+        <form id="registerForm" class="space-y-6">
+          <div class="space-y-3">
+            <label class="block text-sm font-bold text-gray-700 uppercase tracking-wide">Full Name</label>
+            <input type="text" id="registerName" required
+              class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-secondary/20 focus:border-secondary transition-all duration-300 bg-gray-50 focus:bg-white text-lg"
+              placeholder="Enter your full name" />
+          </div>
+          <div class="space-y-3">
+            <label class="block text-sm font-bold text-gray-700 uppercase tracking-wide">Email Address</label>
+            <input type="email" id="registerEmail" required
+              class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-secondary/20 focus:border-secondary transition-all duration-300 bg-gray-50 focus:bg-white text-lg"
+              placeholder="Enter your email" />
+          </div>
+          <div class="space-y-3">
+            <label class="block text-sm font-bold text-gray-700 uppercase tracking-wide">Password</label>
+            <input type="password" id="registerPassword" required
+              class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-secondary/20 focus:border-secondary transition-all duration-300 bg-gray-50 focus:bg-white text-lg"
+              placeholder="Create a strong password" />
+          </div>
+          <button type="submit"
+            class="w-full gradient-secondary text-white py-4 rounded-2xl font-bold text-lg hover:shadow-2xl transition-all duration-300 flex items-center justify-center transform hover:scale-105">
+            <span id="registerButtonText">Create Account</span>
+            <div id="registerSpinner" class="loading-spinner ml-3" style="display: none"></div>
+          </button>
+        </form>
+
+        <div class="mt-8 text-center">
+          <p class="text-gray-600 text-lg">
+            Already have an account?
+            <button onclick="showLoginModal()" class="text-secondary font-bold hover:underline">
+              Sign In
+            </button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="paymentModal" class="modal items-center justify-center p-4">
+    <div class="modal-content bg-white rounded-3xl shadow-2xl w-full max-w-2xl">
+      <div class="p-8">
+        <div class="text-center mb-8">
+          <div
+            class="w-24 h-24 gradient-premium rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-2xl animate-glow">
+            <i class="fas fa-credit-card text-white text-4xl"></i>
+          </div>
+          <h2 class="text-4xl font-black text-gray-900 mb-3">
+            Secure Payment
+          </h2>
+          <p class="text-gray-600 text-lg">
+            Complete your premium subscription
+          </p>
+        </div>
+
+        <div class="payment-form">
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Payment Details -->
+            <div>
+              <h3 class="text-2xl font-bold text-gray-900 mb-6">
+                Payment Details
+              </h3>
+              <form id="paymentForm" class="space-y-6">
+                <div class="space-y-3">
+                  <label class="block text-sm font-bold text-gray-700 uppercase tracking-wide">Card Number</label>
+                  <input type="text" id="cardNumber" required placeholder="1234 5678 9012 3456"
+                    class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gray-50 focus:bg-white text-lg" />
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="space-y-3">
+                    <label class="block text-sm font-bold text-gray-700 uppercase tracking-wide">Expiry</label>
+                    <input type="text" id="cardExpiry" required placeholder="MM/YY"
+                      class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gray-50 focus:bg-white text-lg" />
+                  </div>
+                  <div class="space-y-3">
+                    <label class="block text-sm font-bold text-gray-700 uppercase tracking-wide">CVV</label>
+                    <input type="text" id="cardCvv" required placeholder="123"
+                      class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gray-50 focus:bg-white text-lg" />
+                  </div>
+                </div>
+                <div class="space-y-3">
+                  <label class="block text-sm font-bold text-gray-700 uppercase tracking-wide">Cardholder Name</label>
+                  <input type="text" id="cardName" required placeholder="John Doe"
+                    class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gray-50 focus:bg-white text-lg" />
+                </div>
+              </form>
+            </div>
+
+            <!-- Order Summary -->
+            <div>
+              <h3 class="text-2xl font-bold text-gray-900 mb-6">
+                Order Summary
+              </h3>
+              <div class="bg-gradient-to-br from-primary/5 to-secondary/5 rounded-2xl p-6 border border-primary/20">
+                <div id="orderSummary">
+                  <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-semibold text-gray-700">Premium Plan</span>
+                    <span class="text-2xl font-bold text-primary">$29/month</span>
+                  </div>
+                  <div class="space-y-3 mb-6">
+                    <div class="flex items-center text-gray-600">
+                      <i class="fas fa-check text-success mr-3"></i>
+                      <span>Unlimited course access</span>
+                    </div>
+                    <div class="flex items-center text-gray-600">
+                      <i class="fas fa-check text-success mr-3"></i>
+                      <span>Premium support</span>
+                    </div>
+                    <div class="flex items-center text-gray-600">
+                      <i class="fas fa-check text-success mr-3"></i>
+                      <span>Certificates included</span>
+                    </div>
+                  </div>
+                  <div class="border-t border-gray-200 pt-4">
+                    <div class="flex justify-between items-center text-xl font-bold">
+                      <span>Total</span>
+                      <span class="text-primary">$29.00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button onclick="processPayment()"
+                class="w-full gradient-premium text-white py-4 rounded-2xl font-bold text-lg hover:shadow-2xl transition-all duration-300 flex items-center justify-center transform hover:scale-105 mt-6">
+                <i class="fas fa-lock mr-3"></i>
+                <span id="paymentButtonText">Complete Payment</span>
+                <div id="paymentSpinner" class="loading-spinner ml-3" style="display: none"></div>
+              </button>
+
+              <div class="flex items-center justify-center mt-4 text-sm text-gray-500">
+                <i class="fas fa-shield-alt mr-2"></i>
+                <span>Secured by 256-bit SSL encryption</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <div class="flex items-center space-x-4">
+          <button id="mobileMenuToggle"
+            class="lg:hidden p-3 rounded-2xl text-gray-600 hover:bg-gray-100 transition-colors">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+          <div class="flex items-center space-x-4">
+            <div class="w-14 h-14 gradient-primary rounded-2xl flex items-center justify-center shadow-xl animate-glow">
+              <i class="fas fa-graduation-cap text-white text-2xl"></i>
+            </div>
+            <div>
+              <h1 class="text-3xl font-black text-gray-900">EduPro</h1>
+              <p class="text-sm text-gray-500 font-semibold">Premium LCMS</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center space-x-8">
+          <a href="#home" class="text-gray-700 hover:text-primary font-semibold transition-colors text-lg">Home</a>
+          <a href="#courses"
+            class="text-gray-700 hover:text-primary font-semibold transition-colors text-lg">Courses</a>
+          <a href="#pricing"
+            class="text-gray-700 hover:text-primary font-semibold transition-colors text-lg">Pricing</a>
+          <a href="#about" class="text-gray-700 hover:text-primary font-semibold transition-colors text-lg">About</a>
+          <a href="#contact"
+            class="text-gray-700 hover:text-primary font-semibold transition-colors text-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+          <button onclick="showLoginModal()"
+            class="hidden sm:block text-gray-700 hover:text-primary font-bold transition-colors px-6 py-3 text-lg">
+            Sign In
+          </button>
+          <button onclick="showRegisterModal()"
+            class="gradient-primary text-white px-8 py-3 rounded-2xl font-bold hover:shadow-2xl transition-all duration-300 text-lg transform hover:scale-105">
+            Get Started
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-y-0 left-0 z-40 w-80 bg-white shadow-2xl lg:hidden">
+    <div class="p-6">
+      <div class="flex items-center justify-between mb-8">
+        <div class="flex items-center space-x-3">
+          <div class="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center shadow-lg">
+            <i class="fas fa-graduation-cap text-white text-xl"></i>
+          </div>
+          <div>
+            <h2 class="text-2xl font-black text-gray-900">EduPro</h2>
+            <p class="text-sm text-gray-500 font-semibold">Premium LCMS</p>
+          </div>
+        </div>
+        <button id="closeMobileMenu" class="p-2 text-gray-600 hover:text-gray-900 transition-colors">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+
+      <nav class="space-y-4">
+        <a href="#home"
+          class="block px-6 py-4 text-gray-700 hover:bg-primary/10 hover:text-primary font-semibold transition-all duration-200 rounded-2xl text-lg">
+          <i class="fas fa-home mr-4"></i>Home
+        </a>
+        <a href="#courses"
+          class="block px-6 py-4 text-gray-700 hover:bg-primary/10 hover:text-primary font-semibold transition-all duration-200 rounded-2xl text-lg">
+          <i class="fas fa-book mr-4"></i>Courses
+        </a>
+        <a href="#pricing"
+          class="block px-6 py-4 text-gray-700 hover:bg-primary/10 hover:text-primary font-semibold transition-all duration-200 rounded-2xl text-lg">
+          <i class="fas fa-tag mr-4"></i>Pricing
+        </a>
+        <a href="#about"
+          class="block px-6 py-4 text-gray-700 hover:bg-primary/10 hover:text-primary font-semibold transition-all duration-200 rounded-2xl text-lg">
+          <i class="fas fa-info-circle mr-4"></i>About
+        </a>
+        <a href="#contact"
+          class="block px-6 py-4 text-gray-700 hover:bg-primary/10 hover:text-primary font-semibold transition-all duration-200 rounded-2xl text-lg">
+          <i class="fas fa-envelope mr-4"></i>Contact
+        </a>
+      </nav>
+
+      <div class="mt-8 space-y-4">
+        <button onclick="showLoginModal()"
+          class="w-full text-gray-700 hover:text-primary font-bold transition-colors px-6 py-4 text-lg border-2 border-gray-200 rounded-2xl hover:border-primary">
+          Sign In
+        </button>
+        <button onclick="showRegisterModal()"
+          class="w-full gradient-primary text-white px-6 py-4 rounded-2xl font-bold hover:shadow-2xl transition-all duration-300 text-lg">
+          Get Started
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 lg:hidden" style="display: none">
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white py-20 lg:py-32 relative">
+      <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+        <div class="animate-fade-in">
+          <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-8 leading-tight">
+            Premium
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">Learning</span>
+            <br />Experience
+          </h1>
+          <p class="text-xl md:text-2xl lg:text-3xl mb-12 opacity-90 max-w-4xl mx-auto leading-relaxed">
+            Transform your skills with our cutting-edge Learning Content
+            Management System.
+            <span class="font-bold">Learn from experts, earn certificates, advance your
+              career.</span>
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center items-center space-y-6 sm:space-y-0 sm:space-x-8 mb-16">
+            <button onclick="showRegisterModal()"
+              class="bg-white text-primary px-12 py-6 rounded-3xl font-black text-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 animate-glow">
+              <i class="fas fa-rocket mr-4"></i>
+              Start Learning Now
+            </button>
+            <button onclick="
+                  document
+                    .getElementById('courses')
+                    .scrollIntoView({ behavior: 'smooth' })
+                "
+              class="glass-effect px-12 py-6 rounded-3xl font-black text-xl hover:bg-white/20 transition-all duration-300 border-2 border-white/30">
+              <i class="fas fa-play mr-4"></i>
+              Explore Courses
+            </button>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+            <div class="text-center">
+              <div class="stats-counter mb-2" data-target="50000">0</div>
+              <div class="text-lg opacity-90 font-semibold">Students</div>
+            </div>
+            <div class="text-center">
+              <div class="stats-counter mb-2" data-target="500">0</div>
+              <div class="text-lg opacity-90 font-semibold">Courses</div>
+            </div>
+            <div class="text-center">
+              <div class="stats-counter mb-2" data-target="100">0</div>
+              <div class="text-lg opacity-90 font-semibold">Instructors</div>
+            </div>
+            <div class="text-center">
+              <div class="stats-counter mb-2" data-target="98">0</div>
+              <div class="text-lg opacity-90 font-semibold">Success Rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Elements -->
+      <div class="absolute top-20 left-10 w-24 h-24 bg-white/10 rounded-full animate-float"></div>
+      <div class="absolute bottom-20 right-10 w-20 h-20 bg-white/10 rounded-full animate-bounce-gentle"></div>
+      <div class="absolute top-1/2 left-20 w-16 h-16 bg-white/10 rounded-full animate-float"
+        style="animation-delay: 2s"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 lg:py-32 bg-gradient-to-b from-white to-gray-50">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-20">
+          <h2 class="text-4xl md:text-6xl font-black text-gray-900 mb-8">
+            Why Choose EduPro?
+          </h2>
+          <p class="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+            Experience the future of online learning with our premium platform
+            designed for success.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+          <div class="text-center group card-hover">
+            <div class="feature-icon gradient-primary mb-8">
+              <i class="fas fa-rocket text-white text-4xl"></i>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-6 group-hover:text-primary transition-colors">
+              Lightning Fast
+            </h3>
+            <p class="text-gray-600 text-lg leading-relaxed">
+              Built with cutting-edge technology for instant loading and
+              seamless user experience across all devices.
+            </p>
+          </div>
+
+          <div class="text-center group card-hover">
+            <div class="feature-icon gradient-secondary mb-8">
+              <i class="fas fa-shield-alt text-white text-4xl"></i>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-6 group-hover:text-secondary transition-colors">
+              Bank-Level Security
+            </h3>
+            <p class="text-gray-600 text-lg leading-relaxed">
+              Your data is protected with enterprise-grade security, encrypted
+              storage, and secure payment processing.
+            </p>
+          </div>
+
+          <div class="text-center group card-hover">
+            <div class="feature-icon gradient-success mb-8">
+              <i class="fas fa-mobile-alt text-white text-4xl"></i>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-6 group-hover:text-accent transition-colors">
+              Mobile First
+            </h3>
+            <p class="text-gray-600 text-lg leading-relaxed">
+              Learn anywhere, anytime with our responsive design that adapts
+              perfectly to any screen size.
+            </p>
+          </div>
+
+          <div class="text-center group card-hover">
+            <div class="feature-icon bg-gradient-to-br from-purple-500 to-pink-500 mb-8">
+              <i class="fas fa-brain text-white text-4xl"></i>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-6 group-hover:text-purple-600 transition-colors">
+              AI-Powered Learning
+            </h3>
+            <p class="text-gray-600 text-lg leading-relaxed">
+              Personalized learning paths powered by artificial intelligence
+              to maximize your learning potential.
+            </p>
+          </div>
+
+          <div class="text-center group card-hover">
+            <div class="feature-icon bg-gradient-to-br from-green-500 to-teal-500 mb-8">
+              <i class="fas fa-certificate text-white text-4xl"></i>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-6 group-hover:text-green-600 transition-colors">
+              Verified Certificates
+            </h3>
+            <p class="text-gray-600 text-lg leading-relaxed">
+              Earn industry-recognized certificates that boost your career and
+              validate your expertise.
+            </p>
+          </div>
+
+          <div class="text-center group card-hover">
+            <div class="feature-icon bg-gradient-to-br from-red-500 to-pink-500 mb-8">
+              <i class="fas fa-users text-white text-4xl"></i>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-bold mb-6 group-hover:text-red-600 transition-colors">
+              Expert Community
+            </h3>
+            <p class="text-gray-600 text-lg leading-relaxed">
+              Connect with industry experts and fellow learners in our vibrant
+              learning community.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-20 lg:py-32 bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-20">
+          <h2 class="text-4xl md:text-6xl font-black text-gray-900 mb-8">
+            Premium Courses
+          </h2>
+          <p class="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+            Master in-demand skills with our expertly crafted courses designed
+            by industry professionals.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Course Card 1 -->
+          <div class="premium-card rounded-3xl overflow-hidden card-hover">
+            <div class="h-64 gradient-primary flex items-center justify-center relative">
+              <i class="fas fa-code text-white text-6xl"></i>
+              <div class="absolute top-6 right-6">
+                <span class="px-4 py-2 bg-white/20 text-white text-sm font-bold rounded-full backdrop-blur-sm">
+                  BESTSELLER
+                </span>
+              </div>
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-bold text-gray-900 mb-4">
+                Full Stack Web Development
+              </h3>
+              <p class="text-gray-600 mb-6 leading-relaxed">
+                Master modern web development with React, Node.js, and
+                MongoDB. Build real-world applications from scratch.
+              </p>
+
+              <div class="flex items-center justify-between mb-6 text-sm text-gray-600">
+                <div class="flex items-center">
+                  <i class="fas fa-user mr-2"></i>
+                  <span>Sarah Johnson</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="fas fa-clock mr-2"></i>
+                  <span>40 hours</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center">
+                  <div class="flex text-yellow-400 mr-2">★★★★★</div>
+                  <span class="text-sm text-gray-600">(4.9) 2.5k reviews</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-3xl font-black text-primary">$99</span>
+                </div>
+              </div>
+
+              <div class="mb-6">
+                <div class="flex justify-between text-sm font-semibold text-gray-700 mb-2">
+                  <span>Course Progress</span>
+                  <span>0%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                  <div class="course-progress rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <button onclick="enrollCourse('fullstack')"
+                class="w-full gradient-primary text-white py-4 rounded-2xl font-bold text-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                <i class="fas fa-play mr-3"></i>
+                Enroll Now
+              </button>
+            </div>
+          </div>
+
+          <!-- Course Card 2 -->
+          <div class="premium-card rounded-3xl overflow-hidden card-hover">
+            <div class="h-64 gradient-secondary flex items-center justify-center relative">
+              <i class="fas fa-mobile-alt text-white text-6xl"></i>
+              <div class="absolute top-6 right-6">
+                <span class="px-4 py-2 bg-white/20 text-white text-sm font-bold rounded-full backdrop-blur-sm">
+                  NEW
+                </span>
+              </div>
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-bold text-gray-900 mb-4">
+                Mobile App Development
+              </h3>
+              <p class="text-gray-600 mb-6 leading-relaxed">
+                Create stunning mobile apps with React Native and Flutter.
+                Deploy to both iOS and Android platforms.
+              </p>
+
+              <div class="flex items-center justify-between mb-6 text-sm text-gray-600">
+                <div class="flex items-center">
+                  <i class="fas fa-user mr-2"></i>
+                  <span>Mike Chen</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="fas fa-clock mr-2"></i>
+                  <span>35 hours</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center">
+                  <div class="flex text-yellow-400 mr-2">★★★★★</div>
+                  <span class="text-sm text-gray-600">(4.8) 1.8k reviews</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-3xl font-black text-secondary">$89</span>
+                </div>
+              </div>
+
+              <div class="mb-6">
+                <div class="flex justify-between text-sm font-semibold text-gray-700 mb-2">
+                  <span>Course Progress</span>
+                  <span>0%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                  <div class="course-progress rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <button onclick="enrollCourse('mobile')"
+                class="w-full gradient-secondary text-white py-4 rounded-2xl font-bold text-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                <i class="fas fa-play mr-3"></i>
+                Enroll Now
+              </button>
+            </div>
+          </div>
+
+          <!-- Course Card 3 -->
+          <div class="premium-card rounded-3xl overflow-hidden card-hover">
+            <div class="h-64 gradient-success flex items-center justify-center relative">
+              <i class="fas fa-chart-line text-white text-6xl"></i>
+              <div class="absolute top-6 right-6">
+                <span class="px-4 py-2 bg-white/20 text-white text-sm font-bold rounded-full backdrop-blur-sm">
+                  TRENDING
+                </span>
+              </div>
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-bold text-gray-900 mb-4">
+                Data Science & AI
+              </h3>
+              <p class="text-gray-600 mb-6 leading-relaxed">
+                Master data analysis, machine learning, and AI with Python.
+                Work with real datasets and build predictive models.
+              </p>
+
+              <div class="flex items-center justify-between mb-6 text-sm text-gray-600">
+                <div class="flex items-center">
+                  <i class="fas fa-user mr-2"></i>
+                  <span>Dr. Emily Watson</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="fas fa-clock mr-2"></i>
+                  <span>50 hours</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center">
+                  <div class="flex text-yellow-400 mr-2">★★★★★</div>
+                  <span class="text-sm text-gray-600">(4.9) 3.2k reviews</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-3xl font-black text-success">$129</span>
+                </div>
+              </div>
+
+              <div class="mb-6">
+                <div class="flex justify-between text-sm font-semibold text-gray-700 mb-2">
+                  <span>Course Progress</span>
+                  <span>0%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                  <div class="course-progress rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <button onclick="enrollCourse('datascience')"
+                class="w-full gradient-success text-white py-4 rounded-2xl font-bold text-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                <i class="fas fa-play mr-3"></i>
+                Enroll Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-16">
+          <button
+            class="gradient-primary text-white px-12 py-6 rounded-3xl font-black text-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+            <i class="fas fa-th-large mr-4"></i>
+            View All Courses
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 lg:py-32 bg-gradient-to-b from-gray-50 to-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-20">
+          <h2 class="text-4xl md:text-6xl font-black text-gray-900 mb-8">
+            Choose Your Plan
+          </h2>
+          <p class="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+            Flexible pricing options designed to fit your learning goals and
+            budget.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <!-- Basic Plan -->
+          <div class="pricing-card p-8">
+            <div class="text-center mb-8">
+              <h3 class="text-2xl font-bold text-gray-900 mb-4">Basic</h3>
+              <div class="text-5xl font-black text-gray-900 mb-2">$9</div>
+              <div class="text-gray-600">per month</div>
+            </div>
+
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-center">
+                <i class="fas fa-check text-success mr-3"></i>
+                <span>Access to 50+ courses</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-success mr-3"></i>
+                <span>Basic certificates</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-success mr-3"></i>
+                <span>Community access</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-success mr-3"></i>
+                <span>Mobile app access</span>
+              </li>
+              <li class="flex items-center text-gray-400">
+                <i class="fas fa-times mr-3"></i>
+                <span>Premium support</span>
+              </li>
+            </ul>
+
+            <button onclick="selectPlan('basic', 9)"
+              class="w-full border-2 border-primary text-primary py-4 rounded-2xl font-bold text-lg hover:bg-primary hover:text-white transition-all duration-300">
+              Get Started
+            </button>
+          </div>
+
+          <!-- Premium Plan (Featured) -->
+          <div class="pricing-card featured p-8 pt-16">
+            <div class="text-center mb-8">
+              <h3 class="text-2xl font-bold text-gray-900 mb-4">Premium</h3>
+              <div class="text-5xl font-black text-primary mb-2">$29</div>
+              <div class="text-gray-600">per month</div>
+            </div>
+
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-center">
+                <i class="fas fa-check text-success mr-3"></i>
+                <span>Unlimited course access</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-success mr-3"></i>
+                <span>Premium certificates</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-success mr-3"></i>
+                <span>Priority support</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-success mr-3"></i>
+                <span>Offline downloads</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-success mr-3"></i>
+                <span>1-on-1 mentoring</span>
+              </li>
+            </ul>
+
+            <button onclick="selectPlan('premium', 29)"
+              class="w-full gradient-primary text-white py-4 rounded-2xl font-bold text-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+              Start Premium
+            </button>
+          </div>
+
+          <!-- Enterprise Plan -->
+          <div class="pricing-card p-8">
+            <div class="text-center mb-8">
+              <h3 class="text-2xl font-bold text-gray-900 mb-4">
+                Enterprise
+              </h3>
+              <div class="text-5xl font-black text-gray-900 mb-2">$99</div>
+              <div class="text-gray-600">per month</div>
+            </div>
+
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-center">
+                <i class="fas fa-check text-success mr-3"></i>
+                <span>Everything in Premium</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-success mr-3"></i>
+                <span>Team management</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-success mr-3"></i>
+                <span>Advanced analytics</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-success mr-3"></i>
+                <span>Custom branding</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-success mr-3"></i>
+                <span>API access</span>
+              </li>
+            </ul>
+
+            <button onclick="selectPlan('enterprise', 99)"
+              class="w-full border-2 border-gray-900 text-gray-900 py-4 rounded-2xl font-bold text-lg hover:bg-gray-900 hover:text-white transition-all duration-300">
+              Contact Sales
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 lg:py-32 bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <h2 class="text-4xl md:text-6xl font-black text-gray-900 mb-8">
+              About EduPro
+            </h2>
+            <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+              EduPro is a cutting-edge Learning Content Management System
+              designed to revolutionize online education. Our platform
+              combines advanced technology with pedagogical excellence to
+              deliver unparalleled learning experiences.
+            </p>
+            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+              With features like AI-powered personalization, interactive
+              content delivery, and comprehensive progress tracking, we're
+              setting new standards in digital education.
+            </p>
+
+            <div class="grid grid-cols-2 gap-8 mb-8">
+              <div class="text-center">
+                <div class="text-4xl font-black text-primary mb-2">5+</div>
+                <div class="text-gray-600 font-semibold">
+                  Years Experience
+                </div>
+              </div>
+              <div class="text-center">
+                <div class="text-4xl font-black text-secondary mb-2">
+                  50K+
+                </div>
+                <div class="text-gray-600 font-semibold">Happy Students</div>
+              </div>
+            </div>
+
+            <button
+              class="gradient-primary text-white px-8 py-4 rounded-2xl font-bold text-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+              <i class="fas fa-arrow-right mr-3"></i>
+              Learn More
+            </button>
+          </div>
+
+          <div class="relative">
+            <div
+              class="w-full h-96 gradient-primary rounded-3xl flex items-center justify-center shadow-2xl animate-float">
+              <i class="fas fa-graduation-cap text-white text-8xl"></i>
+            </div>
+            <div
+              class="absolute -bottom-6 -right-6 w-32 h-32 gradient-secondary rounded-3xl flex items-center justify-center shadow-xl animate-bounce-gentle">
+              <i class="fas fa-award text-white text-4xl"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 lg:py-32 bg-gradient-to-b from-gray-50 to-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-20">
+          <h2 class="text-4xl md:text-6xl font-black text-gray-900 mb-8">
+            Get In Touch
+          </h2>
+          <p class="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+            Ready to transform your learning experience? Contact our expert
+            team today.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-16">
+          <!-- Contact Form -->
+          <div class="premium-card rounded-3xl p-8">
+            <h3 class="text-3xl font-bold text-gray-900 mb-8">
+              Send us a message
+            </h3>
+            <form class="space-y-6">
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-bold text-gray-700 uppercase tracking-wide mb-3">First Name</label>
+                  <input type="text"
+                    class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gray-50 focus:bg-white text-lg" />
+                </div>
+                <div>
+                  <label class="block text-sm font-bold text-gray-700 uppercase tracking-wide mb-3">Last Name</label>
+                  <input type="text"
+                    class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gray-50 focus:bg-white text-lg" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-gray-700 uppercase tracking-wide mb-3">Email</label>
+                <input type="email"
+                  class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gray-50 focus:bg-white text-lg" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-gray-700 uppercase tracking-wide mb-3">Subject</label>
+                <input type="text"
+                  class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gray-50 focus:bg-white text-lg" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-gray-700 uppercase tracking-wide mb-3">Message</label>
+                <textarea rows="6"
+                  class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300 bg-gray-50 focus:bg-white text-lg resize-none"></textarea>
+              </div>
+              <button type="submit"
+                class="w-full gradient-primary text-white py-4 rounded-2xl font-bold text-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                <i class="fas fa-paper-plane mr-3"></i>
+                Send Message
+              </button>
+            </form>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="space-y-8">
+            <div class="contact-card">
+              <div class="flex items-center mb-4">
+                <div class="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center mr-6">
+                  <i class="fas fa-envelope text-white text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold text-gray-900">Email</h4>
+                  <p class="text-gray-600">ahmadnibraas@gmail.com</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="flex items-center mb-4">
+                <div class="w-16 h-16 gradient-secondary rounded-2xl flex items-center justify-center mr-6">
+                  <i class="fas fa-phone text-white text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold text-gray-900">Phone</h4>
+                  <p class="text-gray-600">+251953536342</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="flex items-center mb-4">
+                <div class="w-16 h-16 gradient-success rounded-2xl flex items-center justify-center mr-6">
+                  <i class="fas fa-map-marker-alt text-white text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold text-gray-900">Location</h4>
+                  <p class="text-gray-600">Ethiopia 🇪🇹</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Professional Links -->
+            <div class="premium-card rounded-3xl p-8">
+              <h4 class="text-2xl font-bold text-gray-900 mb-6">
+                Connect with NIBRAS AHMED
+              </h4>
+              <div class="grid grid-cols-2 gap-4">
+                <a href="https://fiverr.com/nibrasah" target="_blank"
+                  class="flex items-center justify-center p-4 bg-green-500 text-white rounded-2xl hover:bg-green-600 transition-colors">
+                  <i class="fas fa-briefcase mr-2"></i>
+                  <span class="font-semibold">Fiverr</span>
+                </a>
+                <a href="https://freelancer.com/u/nibrasahmed9" target="_blank"
+                  class="flex items-center justify-center p-4 bg-blue-500 text-white rounded-2xl hover:bg-blue-600 transition-colors">
+                  <i class="fas fa-laptop-code mr-2"></i>
+                  <span class="font-semibold">Freelancer</span>
+                </a>
+                <a href="https://linkedin.com/in/nibras99" target="_blank"
+                  class="flex items-center justify-center p-4 bg-blue-700 text-white rounded-2xl hover:bg-blue-800 transition-colors">
+                  <i class="fab fa-linkedin mr-2"></i>
+                  <span class="font-semibold">LinkedIn</span>
+                </a>
+                <a href="https://github.com/nib99" target="_blank"
+                  class="flex items-center justify-center p-4 bg-gray-800 text-white rounded-2xl hover:bg-gray-900 transition-colors">
+                  <i class="fab fa-github mr-2"></i>
+                  <span class="font-semibold">GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="gradient-dark text-white py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid md:grid-cols-4 gap-8 mb-12">
+        <div>
+          <div class="flex items-center space-x-3 mb-6">
+            <div class="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center shadow-lg">
+              <i class="fas fa-graduation-cap text-white text-xl"></i>
+            </div>
+            <div>
+              <h3 class="text-2xl font-black">EduPro</h3>
+              <p class="text-sm opacity-75">Premium LCMS</p>
+            </div>
+          </div>
+          <p class="text-gray-300 leading-relaxed mb-6">
+            Transforming education through innovative technology and expert
+            instruction.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#"
+              class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-white/20 transition-colors">
+              <i class="fab fa-facebook text-lg"></i>
+            </a>
+            <a href="#"
+              class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-white/20 transition-colors">
+              <i class="fab fa-twitter text-lg"></i>
+            </a>
+            <a href="#"
+              class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-white/20 transition-colors">
+              <i class="fab fa-instagram text-lg"></i>
+            </a>
+            <a href="#"
+              class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-white/20 transition-colors">
+              <i class="fab fa-linkedin text-lg"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xl font-bold mb-6">Platform</h4>
+          <ul class="space-y-3">
+            <li>
+              <a href="#" class="text-gray-300 hover:text-white transition-colors">Courses</a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-300 hover:text-white transition-colors">Instructors</a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-300 hover:text-white transition-colors">Certificates</a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-300 hover:text-white transition-colors">Mobile App</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xl font-bold mb-6">Support</h4>
+          <ul class="space-y-3">
+            <li>
+              <a href="#" class="text-gray-300 hover:text-white transition-colors">Help Center</a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-300 hover:text-white transition-colors">Contact Us</a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-300 hover:text-white transition-colors">System Status</a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-300 hover:text-white transition-colors">Bug Reports</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xl font-bold mb-6">Legal</h4>
+          <ul class="space-y-3">
+            <li>
+              <a href="#" class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-300 hover:text-white transition-colors">Terms of Service</a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-300 hover:text-white transition-colors">Cookie Policy</a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-300 hover:text-white transition-colors">GDPR</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/20 pt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-300 mb-4 md:mb-0">
+            © 2024 EduPro LCMS. All rights reserved.
+          </p>
+          <p class="text-gray-300 text-center md:text-right">
+            Built with ❤️ by
+            <span class="font-bold text-white">NIBRAS AHMED</span> in Ethiopia
+            🇪🇹
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../src/js/script.js"></script>
+</body>
+
+</html>
